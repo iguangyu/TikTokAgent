@@ -1,0 +1,76 @@
+# ============================================================
+# 抖音自动化养号 - 全局配置文件
+# 所有可配置参数集中在此，修改后无需改动代码即可生效
+# ============================================================
+
+# -------------------- 设备配置 --------------------
+device:
+  # 连接方式: usb | wifi
+  connection_mode: usb
+  # WiFi连接时的设备IP地址（connection_mode为wifi时必填）
+  # 获取方式: adb tcpip 5555 后，手机连接同一WiFi，执行 adb connect <IP>:5555
+  device_ip: "192.168.1.100"
+  # 元素查找默认超时时间（秒）
+  element_timeout: 5
+
+# -------------------- 应用配置 --------------------
+app:
+  # 抖音包名
+  package_name: "com.ss.android.ugc.aweme"
+  # 应用启动后等待加载完成的时间（秒）
+  launch_wait_time: 5
+  # 应用闪退/后台后重启等待时间（秒）
+  restart_wait_time: 3
+  # 前台检测轮询间隔（秒）
+  foreground_check_interval: 2
+
+# -------------------- 刷视频配置 --------------------
+video:
+  # 基础滑动间隔（秒），模拟观看视频时长
+  base_swipe_interval: 5
+  # 滑动间隔波动范围（秒），实际间隔 = base ± random(0, range)
+  swipe_interval_range: 2
+  # 向上滑动概率（下一个视频），0-1之间
+  swipe_up_probability: 0.95
+  # 向下滑动概率（上一个视频，模拟回滑），0-1之间
+  # 注意: swipe_up + swipe_down 应 <= 1，剩余为不滑动概率
+  swipe_down_probability: 0.05
+  # 滑动时长范围（秒），随机在此范围内
+  swipe_duration_min: 0.25
+  swipe_duration_max: 0.35
+  # 滑动坐标随机偏移（像素），避免固定坐标
+  swipe_offset_range: 50
+  # 运行模式: count-按次数 | time-按时长
+  run_mode: time
+  # 运行值: count模式下为总刷视频次数，time模式下为总运行时长（分钟）
+  run_value: 5
+
+# -------------------- 互动配置 --------------------
+interaction:
+  # 点赞概率，0-1之间，建议0.2-0.5，提高可增加互动频率
+  like_probability: 0.5
+  # 评论概率，0-1之间，建议0.1-0.8，低于点赞
+  comment_probability: 0.25
+  # 点赞后最小间隔视频数（避免连续点赞，防风控）
+  min_videos_between_likes: 1
+  # 评论后最小间隔视频数（避免连续评论，防风控）
+  min_videos_between_comments: 3
+
+# -------------------- 防风控配置 --------------------
+anti_detection:
+  # 操作前随机小延时范围（秒）
+  random_delay_min: 0.1
+  random_delay_max: 0.3
+  # 双击点赞间隔（秒）
+  double_tap_interval: 0.05
+
+# -------------------- 日志配置 --------------------
+logging:
+  # 日志级别: DEBUG | INFO | WARNING | ERROR
+  level: INFO
+  # 日志文件保存路径（相对于项目根目录）
+  file_path: "logs/douyin_yanghao.log"
+  # 日志文件最大大小（MB），超过则轮转
+  max_file_size: 10
+  # 保留的日志文件备份数量
+  backup_count: 3

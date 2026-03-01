@@ -1,0 +1,5 @@
+# 抖音自动化养号 - 依赖清单
+# Python 3.8+
+
+uiautomator2>=2.16.0
+PyYAML>=5.4.0
